@@ -98,6 +98,15 @@ Rule, Skill, Script, Automation 중 무엇으로 해결할 수 있을까?
 - 판단(E4 인과): 프로그램으로 못 잡음. 양쪽 reviewer가 실패 처리
 - 번들 SSOT는 아직 바꾸지 않음
 
+### GitHub Issue 중심 develop/feature git-flow — ver0 draft
+
+- 정의: [`git-flow-collaboration.md`](git-flow-collaboration.md)
+- 예시: [`examples/git-flow-ver0/`](../examples/git-flow-ver0/README.md)
+- Rule: `develop` base, Issue 선행, worktree, 상태 라벨 의미, 금지 패턴
+- Skill: Issue → worktree → 구현 → `develop` PR → merge 시 `implemented`/`released`
+- Automation·Script는 후보만 (`automation.md`). Loop agent 자동 수거는 범위 밖
+- `.cursor/` 승격 안 함. 다음 실험: 소비 저장소에서 1사이클 관찰
+
 ### 다음 후보
 
 - `blog_agnet`에서 본인 URL로 수집→팩→초고→첨삭을 돌리고 관찰을 이 공방에 되돌림
