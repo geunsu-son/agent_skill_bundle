@@ -58,5 +58,5 @@ Agent에게 MCP 서버를 맡기면 다음이 반복된다.
 ## 이 저장소 마감
 
 - 상태: `testing`. 이 저장소 구현 작업은 여기서 종료
-- 원본: [`examples/mcp-server-craft-ver0/`](../examples/mcp-server-craft-ver0/README.md)
+- 원본: [`experiments/mcp-server-craft-ver0/`](../experiments/mcp-server-craft-ver0/README.md)
 - 다음 실험: 실제 MCP 제작 요청에서 Skill 순서를 검증하고 관찰을 되돌림. `.cursor/` 승격은 그 이후

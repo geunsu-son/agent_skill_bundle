@@ -4,30 +4,28 @@ Agent에게 일을 맡기는 **기본 규칙, 재사용 가능한 번들, 실험
 
 이 저장소의 목표는 Rule·Skill을 많이 만드는 것이 아니라, 실제 작업에서 반복해서 유용한 패턴을 **한 곳에서 개선하고 필요한 프로젝트에 선택적으로 적용**하는 것입니다.
 
+## 자료 찾기
+
+| 위치 | 내용 |
+|---|---|
+| [skills](skills/) | 개별 스킬 원본과 Cursor 설치 경로 |
+| [research](research/) | 설계 기준, 비교 조사와 검증 기록 |
+| [ideas](ideas/) | 작업 정의, 가설과 다음 실험 |
+| [experiments](experiments/) | 실제 사용을 시험하는 번들과 예제 데이터 |
+| [plugins](plugins/) | 독립 배포 단위의 구성과 이력 분리 원칙 |
+
+`ideas/`에 문제와 성공 기준을 적고, `research/`에 조사 근거를 남깁니다.
+`experiments/`에서 실제 사례로 검증한 절차는 개별 스킬로 정리하거나 관련 규칙과 함께 번들로 관리합니다.
+설치·테스트·릴리스를 따로 관리할 필요가 생기면 `plugins/<name>/`에 모으고, 폴더만으로 검증한 뒤 해당 경로의 이력과 함께 독립 저장소로 분리할 수 있습니다.
+
 ## 공식 지원 환경
 
 **현재 공식 target은 Cursor입니다.**
 
-- `core/`, `workshop-kit/`, `examples/`, `bundles/`에서 관리하는 실행 artifact는 Cursor의 `.cursor/` 구조를 기준으로 합니다.
+- `core/`, `skills/`, `workshop-kit/`, `experiments/`, `bundles/`에서 관리하는 실행 artifact는 Cursor의 `.cursor/` 구조를 기준으로 합니다.
 - 각 bundle의 `docs/`는 가능한 한 플랫폼에 종속되지 않는 사고 원칙·설계 문서를 SSOT로 유지합니다.
-- 실제 설치·배포 가능한 구현은 `cursor/.cursor/`만 관리합니다.
+- 정식 번들의 Cursor 실행 파일은 `cursor/.cursor/`만 관리합니다.
 - Claude Code 등 다른 환경용 구현은 현재 유지하지 않습니다. 필요해지는 시점에 공통 `docs/`를 기준으로 별도 target을 다시 추가합니다.
-
-```text
-기본 작업 원칙
-        ↓
-core/
-
-큰 작업에 필요한 재사용 프로토콜
-        ↓
-bundles/
-
-새 Agent 작업 아이디어
-        ↓
-workshop/ → examples/ → 검증 → bundles/
-                         ↑
-                  workshop-kit/
-```
 
 ## Bundle overview
 
@@ -49,45 +47,24 @@ GitHub 첫 화면에서도 현재 가지고 있는 bundle을 바로 확인할 �
 
 | Bundle | 위치 | 용도 |
 |---|---|---|
-| [Session Market Briefing](examples/session-market-briefing/) | `examples/session-market-briefing/` | 세션 경제 브리핑 |
-| [Domain Data Analysis](examples/domain-data-analysis/) | `examples/domain-data-analysis/` | 도메인 기반 데이터 분석 설계·보고 |
-| [Domain Storytelling Workshop](examples/domain-storytelling-workshop-ver0/) | `examples/domain-storytelling-workshop-ver0/` | 워크숍 담당자의 업무 암묵지 질문·Markdown 저장·재개 |
-| [MCP Server Craft](examples/mcp-server-craft-ver0/) | `examples/mcp-server-craft-ver0/` | MCP 서버 설계·권한·구현·연결 |
+| [Session Market Briefing](experiments/session-market-briefing/) | `experiments/session-market-briefing/` | 세션 경제 브리핑 |
+| [Domain Data Analysis](experiments/domain-data-analysis/) | `experiments/domain-data-analysis/` | 도메인 기반 데이터 분석 설계·보고 |
+| [Domain Storytelling Workshop](experiments/domain-storytelling-workshop-ver0/) | `experiments/domain-storytelling-workshop-ver0/` | 워크숍 담당자의 업무 암묵지 질문·Markdown 저장·재개 |
+| [MCP Server Craft](experiments/mcp-server-craft-ver0/) | `experiments/mcp-server-craft-ver0/` | MCP 서버 설계·권한·구현·연결 |
 
 ### Draft
 
 | Bundle | 위치 | 용도 |
 |---|---|---|
-| [Web Crawler Craft](examples/web-crawler-ver0/) | `examples/web-crawler-ver0/` | 웹 크롤러 제작 |
-| [Blog Style Writing](examples/blog-style-writing-ver0/) | `examples/blog-style-writing-ver0/` | 기존 블로그 문체 팩 구축·초고·첨삭 |
-| [Career Management](examples/career-management-ver0/) | `examples/career-management-ver0/` | 커리어 상담·이력 강점 발굴·포트폴리오 지원 |
+| [Web Crawler Craft](experiments/web-crawler-ver0/) | `experiments/web-crawler-ver0/` | 웹 크롤러 제작 |
+| [Blog Style Writing](experiments/blog-style-writing-ver0/) | `experiments/blog-style-writing-ver0/` | 기존 블로그 문체 팩 구축·초고·첨삭 |
+| [Career Management](experiments/career-management-ver0/) | `experiments/career-management-ver0/` | 커리어 상담·이력 강점 발굴·포트폴리오 지원 |
 
 `Bundle Catalog`와 `Agent Skill Workshop`은 위 업무 번들을 만들고 설치·관리하기 위한 **공방 키트**이므로 별도 상태 목록으로 분리하지 않습니다.
 
-## Repository structure
+## Cursor 운영 경로
 
-```text
-.
-├── core/
-│   └── user-rule/                         # 가볍게 유지하는 개인 기본 Agent rule
-│       ├── README.md
-│       └── user_rule.md
-│
-├── bundles/                               # 검증·승격된 재사용 번들 원본
-│   ├── agent-thinking-guidelines/
-│   │   ├── README.md
-│   │   ├── docs/                          # 사고·검증 지침 SSOT
-│   │   └── cursor/                        # Cursor 배포본
-│   └── core-user-rule/
-│       ├── README.md
-│       └── cursor/                        # pull-request skill 배포본 (rule은 core/ SSOT에서 설치 시 생성)
-│
-├── workshop-kit/                          # Bundle Catalog gate와 공방 관리 도구의 원본
-├── workshop/                              # 아직 구조가 확정되지 않은 아이디어·작업 노트
-├── examples/                              # 실제 사용을 시험하는 draft/testing 번들
-├── docs/                                  # 공통 개념 문서
-└── .cursor/                               # 이 monorepo 자체에서 활성화된 공방 관리 도구
-```
+[기본 규칙](core/user-rule/), [정식 번들](bundles/), [관리 규칙과 카탈로그](workshop-kit/), [이 저장소의 활성 설정](.cursor/)은 각각 기존 경로를 유지합니다.
 
 ### `core/` — 항상 가까이 두는 기본 원칙
 
@@ -112,27 +89,10 @@ GitHub 첫 화면에서도 현재 가지고 있는 bundle을 바로 확인할 �
 
 `bundles/` 아래 원본은 소비 프로젝트에 직접 실행되는 파일이 아닙니다. Bundle Catalog를 통해 필요한 Cursor artifact만 대상 프로젝트의 `.cursor/` 등에 설치합니다.
 
-### `workshop/` + `examples/` — 실험 공간
-
-새 Agent 작업 아이디어는 바로 정식 번들로 만들지 않습니다.
-
-```text
-Agent 작업 아이디어
-→ workshop에서 작업 정의
-→ Rule / Skill / Script / Automation 분리
-→ examples에서 작은 구현·실사용 테스트
-→ 관찰과 수정
-→ 반복 가치가 확인되면 bundles/로 승격
-```
-
-- `workshop/`: 인터뷰, 범위 정의, 설계 메모
-- `examples/`: 아직 `draft` / `testing` 상태인 실제 번들 후보
-- `bundles/`: 안정적으로 재사용할 정식 원본
-
 ### 사용자 핸드오프
 
 두 번들의 사용 경계와 실제 호출 예시는
-[`docs/agent-guidelines-handoff.md`](docs/agent-guidelines-handoff.md)에 정리했습니다.
+[`research/agent-guidelines-handoff.md`](research/agent-guidelines-handoff.md)에 정리했습니다.
 
 ## Core rule과 heavy bundle의 관계
 
@@ -180,18 +140,17 @@ Bundle Catalog는 별도 제품이 아니라 **Cursor 프로젝트에 bundle을 
 | `manage-agent-bundles` | 선택한 bundle의 설치·업데이트·제거 |
 | `report-bundle-feedback` | 사용 중 발견한 개선점을 source repo로 되돌리는 선택적 피드백 절차 |
 
-원본은 `workshop-kit/`에 있고, 루트 `.cursor/`의 같은 파일은 **이 저장소 자체에서 실제로 사용하는 활성 복사본**입니다.
+관리 Rule과 Skill은 아래 경로에서 설치합니다. [원본 카탈로그](workshop-kit/catalog.md)와 [로컬 설치 기록](.cursor/agent-bundles/catalog.md)은 따로 관리합니다.
 
 ```text
-workshop-kit/      = 관리 도구 SSOT
-       ↓ sync
-.cursor/           = 이 monorepo에서 활성화된 복사본
+workshop-kit/rules/<rule>.mdc → .cursor/rules/<rule>.mdc
+skills/<name>/SKILL.md        → .cursor/skills/<name>/SKILL.md
 
 bundles/.../cursor/.cursor/
                    = 소비 Cursor 프로젝트에 배포할 bundle 원본
 ```
 
-세 위치를 같은 것으로 취급하지 않습니다.
+기존 소비 프로젝트에서는 새 원본 경로에서 관리 Rule과 Skill을 함께 갱신합니다. 로컬 수정은 먼저 비교하고 설치 기록과 피드백 설정을 보존합니다.
 
 ## 기본 관점: Rule → Skill → Script
 
@@ -206,7 +165,7 @@ Rule → Skill → Script
      Automation
 ```
 
-Rule에는 공통 판단 원칙을, Skill에는 상세 절차를, Script에는 반복 실행 로직을 둡니다. 자세한 구분은 [`docs/rule-vs-skill.md`](docs/rule-vs-skill.md)를 봅니다.
+Rule에는 공통 판단 원칙을, Skill에는 상세 절차를, Script에는 반복 실행 로직을 둡니다. 자세한 구분은 [`research/rule-vs-skill.md`](research/rule-vs-skill.md)를 봅니다.
 
 ## Source of truth 원칙
 
@@ -214,8 +173,8 @@ Rule에는 공통 판단 원칙을, Skill에는 상세 절차를, Script에는 �
 
 - 개인 기본 rule: `core/user-rule/`
 - 정식 bundle: `bundles/<bundle-name>/`
-- 공방 관리 도구: `workshop-kit/`
-- 루트 `.cursor/`: `workshop-kit/`에서 내려온 이 repo의 활성 복사본
+- 공방 관리 도구: `workshop-kit/rules/`, `skills/`
+- 루트 `.cursor/`: 관리 도구와 `pull-request`의 활성 복사본
 - 소비 프로젝트의 `.cursor/`: source에서 설치된 실행본
 
 개선은 항상 source에서 먼저 하고 필요한 실행 위치로 내려보냅니다.
@@ -234,7 +193,7 @@ source 수정
 이 저장소는 완성된 범용 framework보다 **개인적으로 실제 사용하면서 계속 다듬는 Cursor toolkit**에 가깝습니다.
 
 - `core/`와 `bundles/`는 반복 사용을 전제로 관리합니다.
-- `examples/`와 `workshop/`은 언제든 이동·통합·폐기될 수 있습니다.
+- `experiments/`와 `ideas/`은 언제든 이동·통합·폐기될 수 있습니다.
 - 복잡한 workflow는 필요한 상황에만 opt-in으로 사용합니다.
 - 다른 AI coding platform 지원은 실제 필요가 생겼을 때 추가합니다.
 

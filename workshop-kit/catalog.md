@@ -8,9 +8,9 @@
 
 ## Bundle 유형
 
-- **공방 키트**: 번들 자체를 만들고 관리하기 위한 meta bundle. 원본은 `workshop-kit/`.
+- **공방 키트**: 번들 자체를 만들고 관리하기 위한 meta bundle. Rule과 카탈로그는 `workshop-kit/`, Skill 원본은 `skills/`.
 - **정식 번들**: 반복 사용과 배포를 전제로 승격된 stable source. 원본은 `bundles/<bundle-name>/`.
-- **예시 번들**: 특정 Agent 작업을 실제로 시험하는 draft/testing source. 원본은 `examples/<bundle-name>/`.
+- **예시 번들**: 특정 Agent 작업을 실제로 시험하는 draft/testing source. 원본은 `experiments/<bundle-name>/`.
 
 `core/`는 번들 catalog 대상이 아니다. 개인 기본 규칙처럼 번들보다 상위에서 항상 가까이 두는 최소 원칙을 보관한다.
 
@@ -24,6 +24,13 @@
 | 하위 Skill | `audit-installed-bundles` | 설치 상태 조사 |
 | 하위 Skill | `manage-agent-bundles` | gate 설치, 번들 선택·변경, 피드백 참여 설정 |
 | 하위 Skill | `report-bundle-feedback` | 사용 기록 Issue 초안·2차 gate·전송 |
+
+공방 키트는 이 저장소 루트에서 아래 경로를 찾는다. 표의 각 번들에 명시된 항목만 설치한다.
+
+```text
+workshop-kit/rules/<rule>.mdc → .cursor/rules/<rule>.mdc
+skills/<skill>/SKILL.md       → .cursor/skills/<skill>/SKILL.md
+```
 
 ## gate 흐름
 
@@ -44,17 +51,17 @@
 
 | 번들 | 유형 | 상태 | 원본 | gate | Rule | Skill | Agent / 기타 | Agent 작업 목적 |
 |---|---|---|---|---|---|---|---|---|
-| Bundle Catalog | 공방 키트 | `draft` | `workshop-kit/` | 1 — 선설치 | `bundle-catalog.mdc` | `audit-installed-bundles`, `manage-agent-bundles`, `report-bundle-feedback` | — | gate — 조사·선택·사용 기록 Issue |
-| Agent Skill Workshop | 공방 키트 | `draft` | `workshop-kit/` | 2 — 선택 | `agent-skill-workshop.mdc` | `idea-to-agent-artifact` | — | Agent 작업 아이디어를 번들로 구현 |
+| Bundle Catalog | 공방 키트 | `draft` | `workshop-kit/rules/`, `skills/` | 1 — 선설치 | `bundle-catalog.mdc` | `audit-installed-bundles`, `manage-agent-bundles`, `report-bundle-feedback` | — | gate — 조사·선택·사용 기록 Issue |
+| Agent Skill Workshop | 공방 키트 | `draft` | `workshop-kit/rules/`, `skills/` | 2 — 선택 | `agent-skill-workshop.mdc` | `idea-to-agent-artifact` | — | Agent 작업 아이디어를 번들로 구현 |
 | **Agent Thinking Guidelines** | **정식 번들** | `stable` | `bundles/agent-thinking-guidelines/` | 3 — 선택 | `core-principles.mdc`, `worker-conduct.mdc`, `analysis-protocol.mdc`, `design-protocol.mdc` | `agent-thinking-guidelines`, `analysis-protocol`, `design-protocol`, `implementation-protocol` | `orchestrator`, `reviewer`, `docs/`, memory/state templates | 대규모·장기·다단계·고위험 작업의 사고·검증·review/orchestration |
 | **Core User Rule** | **정식 번들** | `draft` | `bundles/core-user-rule/` | 3 — 선택 | `user-rule.mdc` (설치 시 `core/user-rule/user_rule.md`에서 생성) | `pull-request`, `minimal-implementation`, `actionable-response` | — | 일상 작업 기본 원칙 + PR 작성·최소 구현·실행 가능한 응답 |
-| Session Market Briefing | 예시 | `testing` | `examples/session-market-briefing/` | 3 — 선택 | `market-briefing.mdc` | `session-market-briefing` | — | 세션 경제 브리핑 |
-| Web Crawler Craft | 예시 | `draft` | `examples/web-crawler-ver0/` | 3 — 선택 | `crawler-craft.mdc` | `web-crawler-craft` | — | 웹 크롤러 제작 |
-| Domain Data Analysis | 예시 | `testing` | `examples/domain-data-analysis/` | 3 — 선택 | `domain-data-analysis.mdc` | `domain-data-analysis` | — | 도메인 기반 데이터 분석 설계·보고 |
-| Domain Storytelling Workshop | 예시 | `testing` | `examples/domain-storytelling-workshop-ver0/` | 3 — 선택 | `domain-storytelling-workshop.mdc` | `domain-storytelling-workshop` | — | 워크숍 담당자의 업무 암묵지 질문·Markdown 저장·재개 |
-| MCP Server Craft | 예시 | `testing` | `examples/mcp-server-craft-ver0/` | 3 — 선택 | `mcp-server-craft.mdc` | `mcp-server-craft`, `mcp-server-scope`, `mcp-server-auth`, `mcp-tool-implement`, `mcp-server-connect` | — | MCP 서버 설계·권한·구현·연결 |
-| Blog Style Writing | 예시 | `draft` | `examples/blog-style-writing-ver0/` | 3 — 선택 | `blog-style-writing.mdc` | `blog-style-writing`, `collect-blog-corpus`, `build-style-context`, `write-blog-manuscript` | — | 기존 블로그 문체 팩 구축·초고·첨삭. 수집은 Web Crawler Craft에 의존 |
-| Career Management | 예시 | `draft` | `examples/career-management-ver0/` | 3 — 선택 | `career-management.mdc` | `career-management-session`, `career-market-research`, `resume-strength-discovery`, `portfolio-hosting-choice`, `portfolio-design-research`, `portfolio-site-build`, `job-posting-fit`, `interview-story-crafting`, `profile-optimization`, `learning-path-planning`, `networking-outreach`, `compensation-research` | — | 커리어 상담·이력 강점 발굴·포트폴리오·지원/성장 지원 |
+| Session Market Briefing | 예시 | `testing` | `experiments/session-market-briefing/` | 3 — 선택 | `market-briefing.mdc` | `session-market-briefing` | — | 세션 경제 브리핑 |
+| Web Crawler Craft | 예시 | `draft` | `experiments/web-crawler-ver0/` | 3 — 선택 | `crawler-craft.mdc` | `web-crawler-craft` | — | 웹 크롤러 제작 |
+| Domain Data Analysis | 예시 | `testing` | `experiments/domain-data-analysis/` | 3 — 선택 | `domain-data-analysis.mdc` | `domain-data-analysis` | — | 도메인 기반 데이터 분석 설계·보고 |
+| Domain Storytelling Workshop | 예시 | `testing` | `experiments/domain-storytelling-workshop-ver0/` | 3 — 선택 | `domain-storytelling-workshop.mdc` | `domain-storytelling-workshop` | — | 워크숍 담당자의 업무 암묵지 질문·Markdown 저장·재개 |
+| MCP Server Craft | 예시 | `testing` | `experiments/mcp-server-craft-ver0/` | 3 — 선택 | `mcp-server-craft.mdc` | `mcp-server-craft`, `mcp-server-scope`, `mcp-server-auth`, `mcp-tool-implement`, `mcp-server-connect` | — | MCP 서버 설계·권한·구현·연결 |
+| Blog Style Writing | 예시 | `draft` | `experiments/blog-style-writing-ver0/` | 3 — 선택 | `blog-style-writing.mdc` | `blog-style-writing`, `collect-blog-corpus`, `build-style-context`, `write-blog-manuscript` | — | 기존 블로그 문체 팩 구축·초고·첨삭. 수집은 Web Crawler Craft에 의존 |
+| Career Management | 예시 | `draft` | `experiments/career-management-ver0/` | 3 — 선택 | `career-management.mdc` | `career-management-session`, `career-market-research`, `resume-strength-discovery`, `portfolio-hosting-choice`, `portfolio-design-research`, `portfolio-site-build`, `job-posting-fit`, `interview-story-crafting`, `profile-optimization`, `learning-path-planning`, `networking-outreach`, `compensation-research` | — | 커리어 상담·이력 강점 발굴·포트폴리오·지원/성장 지원 |
 
 ## Cursor 정식 번들 설치 규칙
 
@@ -111,8 +118,8 @@ core/user-rule/user_rule.md
 
 ## 마지막 관리 기록
 
-- 2026-09-22: Domain Storytelling Workshop에 인터뷰 전제 충돌 복구(대리 답변 요청 시 `[초안]`으로 내리고 범위 재선언)와 `confirmed` 승격 기준(양이 아니라 명시적 확인)을 추가. 근거 Issue는 AI가 도메인 답변자였던 세션이므로 3역할 분리·배치형 문답은 보류. 근거: [Issue #28](https://github.com/geunsu-son/agent_skill_bundle/issues/28), [workshop 관찰 2026-09-22](../workshop/domain-storytelling-workshop.md).
-- 2026-09-21: Domain Storytelling Workshop 지침을 외부 사례(`addyosmani/agent-skills`, `DietrichGebert/ponytail`, `alibaba/open-code-review`)와 대조해 보강. Skill에 frontmatter·입장 확인(as-is)·추측을 붙인 질문·질문 사다리·종료 테스트를 추가하고, 금지 목록 사본은 Skill의 자기합리화 표로 합침. 예시 번들 중 이 번들만 SKILL.md에 frontmatter를 가진다. 근거: [workshop 지침 점검 2026-09-21](../workshop/domain-storytelling-workshop.md).
+- 2026-09-22: Domain Storytelling Workshop에 인터뷰 전제 충돌 복구(대리 답변 요청 시 `[초안]`으로 내리고 범위 재선언)와 `confirmed` 승격 기준(양이 아니라 명시적 확인)을 추가. 근거 Issue는 AI가 도메인 답변자였던 세션이므로 3역할 분리·배치형 문답은 보류. 근거: [Issue #28](https://github.com/geunsu-son/agent_skill_bundle/issues/28), [workshop 관찰 2026-09-22](../ideas/domain-storytelling-workshop.md).
+- 2026-09-21: Domain Storytelling Workshop 지침을 외부 사례(`addyosmani/agent-skills`, `DietrichGebert/ponytail`, `alibaba/open-code-review`)와 대조해 보강. Skill에 frontmatter·입장 확인(as-is)·추측을 붙인 질문·질문 사다리·종료 테스트를 추가하고, 금지 목록 사본은 Skill의 자기합리화 표로 합침. 예시 번들 중 이 번들만 SKILL.md에 frontmatter를 가진다. 근거: [workshop 지침 점검 2026-09-21](../ideas/domain-storytelling-workshop.md).
 - 2026-09-19: Domain Storytelling Workshop 인터뷰 역할을 `workshop-facilitator`만으로 통일. 개발자·분석가·DE는 확인 후 선택적 연결점. 근거: [Issue #24](https://github.com/geunsu-son/agent_skill_bundle/issues/24) 후속.
 - 2026-09-18: Domain Storytelling Workshop에 탐색 인터뷰 / 구현 전 정리 모드와 경계 draft 갱신을 추가. 근거: [Issue #21](https://github.com/geunsu-son/agent_skill_bundle/issues/21).
 - 2026-09-18: Domain Storytelling Workshop 예시 번들을 `testing`으로 등록. 개발자·데이터 분석가·데이터 엔지니어 역할 gate와 Markdown 저장·재개를 다른 저장소에서 검증.

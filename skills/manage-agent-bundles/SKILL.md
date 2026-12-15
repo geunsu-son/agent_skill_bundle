@@ -38,9 +38,9 @@ description: Bundle Catalog gate 설치, 번들 선택, 설치·업데이트·�
 gate가 `missing` 또는 `partial`이면 아래 Bundle Catalog 번들 파일을 번들 소스에서 가져와 `.cursor/`에 둔다.
 
 - `workshop-kit/rules/bundle-catalog.mdc` → `.cursor/rules/bundle-catalog.mdc`
-- `workshop-kit/skills/audit-installed-bundles/SKILL.md` → `.cursor/skills/audit-installed-bundles/SKILL.md`
-- `workshop-kit/skills/manage-agent-bundles/SKILL.md` → `.cursor/skills/manage-agent-bundles/SKILL.md`
-- `workshop-kit/skills/report-bundle-feedback/SKILL.md` → `.cursor/skills/report-bundle-feedback/SKILL.md`
+- `skills/audit-installed-bundles/SKILL.md` → `.cursor/skills/audit-installed-bundles/SKILL.md`
+- `skills/manage-agent-bundles/SKILL.md` → `.cursor/skills/manage-agent-bundles/SKILL.md`
+- `skills/report-bundle-feedback/SKILL.md` → `.cursor/skills/report-bundle-feedback/SKILL.md`
 
 로컬 catalog가 없으면 아래 템플릿으로 만든다. gate 보완만으로 다른 번들은 아직 설치하지 않는다.
 
@@ -104,7 +104,7 @@ https://github.com/geunsu-son/agent_skill_bundle
 workshop-kit/rules/<rule>.mdc
   → .cursor/rules/<rule>.mdc
 
-workshop-kit/skills/<skill>/SKILL.md
+skills/<skill>/SKILL.md
   → .cursor/skills/<skill>/SKILL.md
 ```
 
@@ -150,8 +150,8 @@ bundles/<bundle>/docs/*
 **Core User Rule**은 Rule 복사본을 bundle repo에 두지 않는다. Skill은 일반 정식 번들 매핑을 따르고, Rule은 설치·업데이트 시 `core/user-rule/user_rule.md`를 읽어 `.cursor/rules/user-rule.mdc`로 변환 생성한다.
 
 ```text
-bundles/core-user-rule/cursor/.cursor/skills/pull-request/
-  → .cursor/skills/pull-request/
+bundles/core-user-rule/cursor/.cursor/skills/*
+  → .cursor/skills/*
 
 core/user-rule/user_rule.md
   → .cursor/rules/user-rule.mdc
@@ -166,12 +166,14 @@ core/user-rule/user_rule.md
 #### 예시 번들
 
 ```text
-examples/<bundle-name>/rules/<rule>.mdc
+experiments/<bundle-name>/rules/<rule>.mdc
   → .cursor/rules/<rule>.mdc
 
-examples/<bundle-name>/skills/<skill>/SKILL.md
+experiments/<bundle-name>/skills/<skill>/SKILL.md
   → .cursor/skills/<skill>/SKILL.md
 ```
+
+실험 스킬이 참조하는 자료는 상대 경로를 유지한다. Web Crawler Craft의 `docs/`는 `.cursor/docs/`로, Blog Style Writing의 `templates/style-pack/`과 검증용 `fixtures/sample-corpus/`는 각각 `.cursor/templates/style-pack/`, `.cursor/fixtures/sample-corpus/`로 복사한다. 수집에 필요한 Web Crawler Craft는 선택 여부를 확인하고 설치본의 `.cursor/skills/web-crawler-craft/SKILL.md`와 `.cursor/rules/crawler-craft.mdc`를 참조한다.
 
 예시 번들 Rule은 기본적으로 `alwaysApply: false`를 유지한다.
 
@@ -230,12 +232,13 @@ Rule·Skill에 추가·개선하면 좋겠다는 제안이 있으면 Issue로 �
 
 `workshop-kit/catalog.md`가 있는 저장소에서는 다음 위치를 구분한다.
 
-- `workshop-kit/` — 관리 도구 SSOT
+- `workshop-kit/` — 관리 Rule과 카탈로그 원본
+- `skills/` — 개별 Skill 원본
 - `bundles/` — 정식 bundle SSOT
-- `examples/` — 실험 bundle source
+- `experiments/` — 실험 bundle source
 - 루트 `.cursor/` — 이 monorepo에서 활성화된 관리 도구 복사본
 
-`workshop-kit/`의 관리 Rule·Skill을 수정했다면 루트 `.cursor/`의 해당 활성 복사본도 동기화한다.
+`workshop-kit/rules/`의 Rule이나 `skills/`의 관리 Skill을 수정했다면 루트 `.cursor/`의 해당 활성 복사본도 동기화한다.
 
 `bundles/<bundle>/cursor/.cursor/`를 루트 `.cursor/`와 자동으로 합치지 않는다. 전자는 소비 프로젝트 배포 source다.
 

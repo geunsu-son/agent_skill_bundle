@@ -28,7 +28,7 @@ description: 현재 저장소의 .cursor/와 로컬 catalog를 조사해 어떤 
 - `workshop-kit/catalog.md`가 있으면 **번들 소스 저장소**다.
 - 없으면 **소비 프로젝트**다.
 
-번들 소스 저장소에서는 `core/`, `bundles/`, `examples/`, `workshop-kit/`, 루트 `.cursor/`의 역할을 구분한다. 특히 `bundles/<bundle>/cursor/.cursor/`는 배포 source이고 루트 `.cursor/`는 이 repo의 활성 도구다.
+번들 소스 저장소에서는 `core/`, `bundles/`, `experiments/`, `skills/`, `workshop-kit/`, 루트 `.cursor/`의 역할을 구분한다. 특히 `bundles/<bundle>/cursor/.cursor/`는 배포 source이고 루트 `.cursor/`는 이 repo의 활성 도구다.
 
 ### 2. 실행 위치 스캔
 

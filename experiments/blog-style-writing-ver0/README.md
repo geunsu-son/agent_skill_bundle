@@ -24,7 +24,7 @@ Agent에게 글을 맡기면 흔히 다음이 일어납니다.
 
 `draft` — Rule·Skill·템플릿·fixture만 있습니다. 실제 URL 수집·원고 실험은 소비 저장소 `blog_agnet`에서 하고, 이 공방에는 관찰만 되돌립니다.
 
-의존: [Web Crawler Craft](../web-crawler-ver0/README.md). 크롤 절차는 여기 복제하지 않습니다.
+의존: [Web Crawler Craft](../web-crawler-ver0/README.md). [크롤 스킬](../web-crawler-ver0/skills/web-crawler-craft/SKILL.md)과 [규칙](../web-crawler-ver0/rules/crawler-craft.mdc)을 참조합니다.
 
 ## 구성
 

@@ -20,5 +20,5 @@ Agent에게 분석을 맡기면 도메인과 질문과 무관하게 같은 파�
 ## 이 저장소 마감
 
 - 상태: `testing` 예시 완료. 케이스별 실행 기록은 예시에 두지 않음
-- 원본: [`examples/domain-data-analysis/`](../examples/domain-data-analysis/README.md)
+- 원본: [`experiments/domain-data-analysis/`](../experiments/domain-data-analysis/README.md)
 - 다음 실험: 이벤트 로그 퍼널, Skill 없는 대조, `.cursor/` 승격

@@ -17,10 +17,8 @@
 ## 관련 Rule·Skill
 
 - 이 번들 Rule: [`rules/blog-style-writing.mdc`](../../rules/blog-style-writing.mdc)
-- 크롤: [`examples/web-crawler-ver0/skills/web-crawler-craft/SKILL.md`](../../../web-crawler-ver0/skills/web-crawler-craft/SKILL.md)
-- 크롤 Rule: [`examples/web-crawler-ver0/rules/crawler-craft.mdc`](../../../web-crawler-ver0/rules/crawler-craft.mdc)
-
-설치본을 쓰는 소비 프로젝트에서는 `.cursor/skills/web-crawler-craft/SKILL.md`를 따른다.
+- 원본 저장소에서는 `experiments/web-crawler-ver0/skills/web-crawler-craft/SKILL.md`와 `experiments/web-crawler-ver0/rules/crawler-craft.mdc`를 따른다.
+- 소비 프로젝트에서는 설치된 `.cursor/skills/web-crawler-craft/SKILL.md`와 `.cursor/rules/crawler-craft.mdc`를 따른다.
 
 ## 입력
 
@@ -89,7 +87,7 @@ blog-style/corpus/
 └── posts/<id>.md     # 글 1편
 ```
 
-이 공방 `examples/` 아래에는 실제 원문을 쓰지 않는다. 절차 확인용은 [`fixtures/sample-corpus/`](../../fixtures/sample-corpus/)만 사용한다.
+이 공방 `experiments/` 아래에는 실제 원문을 쓰지 않는다. 절차 확인용은 [`fixtures/sample-corpus/`](../../fixtures/sample-corpus/)만 사용한다.
 
 ### 4. 인덱스 작성
 

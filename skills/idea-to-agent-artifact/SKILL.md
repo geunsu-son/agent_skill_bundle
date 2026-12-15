@@ -107,7 +107,7 @@ description: Agent 작업 아이디어를 짧게 인터뷰해 목적과 결과�
 
 ### 4. 기존 자료 확인
 
-- `README.md`, `docs/`, `examples/`, `workshop/`을 확인한다.
+- `README.md`, `research/`, `skills/`, `experiments/`, `ideas/`을 확인한다.
 - 유사한 Rule, Skill, Script, Automation이 있는지 찾는다.
 - 기존 예시를 확장할지 새 예시를 만들지 결정한다.
 
@@ -140,7 +140,7 @@ description: Agent 작업 아이디어를 짧게 인터뷰해 목적과 결과�
 검증에 필요한 최소 파일만 만든다.
 
 ```text
-examples/<example-name>/
+experiments/<example-name>/
 ├── README.md
 ├── rules/
 ├── skills/

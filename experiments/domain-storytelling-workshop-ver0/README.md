@@ -34,7 +34,7 @@ Skill
 
 - [`rules/domain-storytelling-workshop.mdc`](rules/domain-storytelling-workshop.mdc)
 - [`skills/domain-storytelling-workshop/SKILL.md`](skills/domain-storytelling-workshop/SKILL.md)
-- 작업 정의: [`workshop/domain-storytelling-workshop.md`](../../workshop/domain-storytelling-workshop.md)
+- 작업 정의: [`ideas/domain-storytelling-workshop.md`](../../ideas/domain-storytelling-workshop.md)
 
 Script와 Automation은 아직 두지 않습니다. 저장된 Markdown의 필수 항목을 검사하는 `validate-workshop-md`만 후보로 적어 뒀고, 같은 확인이 한 번 더 반복되면 구현합니다. 진행 결과는 소비 프로젝트의 `domain-workshops/*.md`에 저장합니다.
 

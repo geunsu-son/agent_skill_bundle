@@ -23,9 +23,9 @@ Bundle Catalog gate는 하나의 번들이며, 이 Rule과 하위 Skill(`audit-i
 - **번들 소스**: 번들 원본이 있는 Agent Skill Bundle 저장소
 - **소스 catalog**: 번들 소스의 `workshop-kit/catalog.md`
 - **로컬 catalog**: 현재 저장소의 `.cursor/agent-bundles/catalog.md`
-- **공방 키트 번들**: 공방 운영·총관리용 번들. 원본은 `workshop-kit/`
+- **공방 키트 번들**: 공방 운영·총관리용 번들. Rule과 카탈로그는 `workshop-kit/`, Skill 원본은 `skills/`
 - **정식 번들**: 반복 사용과 배포를 전제로 검증·승격된 번들. 원본은 `bundles/<bundle-name>/`
-- **예시 번들**: 특정 업무를 시험하는 draft/testing 번들. 원본은 `examples/<bundle-name>/`
+- **예시 번들**: 특정 업무를 시험하는 draft/testing 번들. 원본은 `experiments/<bundle-name>/`
 - **core rule**: 번들보다 상위의 개인 기본 원칙. `core/`에 보관하며 catalog 설치 대상과 구분한다.
 - **설치**: 번들의 Cursor 실행 artifact를 현재 저장소의 `.cursor/`와 필요한 docs 위치에 두는 것
 - **활성 번들**: 현재 프로젝트에 설치되어 사용 중인 번들
@@ -38,9 +38,10 @@ Bundle Catalog gate는 하나의 번들이며, 이 Rule과 하위 Skill(`audit-i
 원본과 실행본을 양방향으로 수정하지 않는다.
 
 ```text
-workshop-kit/                         = 관리 도구 SSOT
+workshop-kit/                         = 관리 Rule과 카탈로그 원본
+skills/                               = 개별 Skill 원본
 bundles/<bundle>/                     = 정식 bundle SSOT
-examples/<bundle>/                    = 실험 bundle source
+experiments/<bundle>/                    = 실험 bundle source
 core/                                 = 기본 rule SSOT
 
 루트 .cursor/                         = 이 monorepo의 활성 관리 도구 복사본
@@ -95,11 +96,11 @@ bundles/<bundle>/cursor/.cursor/      = 소비 프로젝트에 배포할 Cursor 
 ## 관리 원칙
 
 - 하나의 Agent 작업 아이디어는 하나의 번들로 대응한다. 범위가 겹치면 새 번들을 만들기 전에 기존 번들 확장을 검토한다.
-- 새로운 아이디어는 가능하면 `workshop/` → `examples/`에서 검증한 뒤 반복 가치가 확인되면 `bundles/`로 승격한다.
+- 새로운 아이디어는 가능하면 `ideas/` → `experiments/`에서 검증한 뒤 반복 가치가 확인되면 `bundles/`로 승격한다.
 - 삭제보다 보관을 우선한다. `archived` 상태는 실행본에서 제거하되 기록은 남긴다.
 - 업데이트는 계속 쓸 번들에만 수행한다.
 - 설치·삭제·업데이트 후 `audit-installed-bundles`로 다시 조사하고 로컬 catalog를 갱신한다.
-- 번들 소스 저장소에서 `workshop-kit/` 관리 도구를 수정하면 루트 `.cursor/`의 같은 활성 복사본도 동기화한다.
+- 번들 소스 저장소에서 `workshop-kit/rules/` 또는 `skills/`의 관리 도구를 수정하면 루트 `.cursor/`의 같은 활성 복사본도 동기화한다.
 - 정식 bundle source의 nested `.cursor/`를 루트 `.cursor/`와 자동 병합하지 않는다.
 
 ## 판단 기준

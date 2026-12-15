@@ -1,6 +1,6 @@
 # Workshop Kit
 
-이 디렉터리는 Agent Skill Bundle 공방을 운영하기 위한 **Cursor 관리·배포용 원본**을 보관합니다.
+이 디렉터리는 Agent Skill Bundle 공방을 운영하기 위한 Cursor Rule과 카탈로그를 보관합니다. 개별 관리 스킬은 [루트 skills](../skills/)에서 가져와 같은 이름의 `.cursor/skills/<name>/`에 설치합니다.
 
 현재 Agent Skill Bundle의 공식 target은 **Cursor**입니다. 이 디렉터리의 Rule·Skill은 소비 프로젝트의 `.cursor/`를 조사하고 필요한 bundle을 설치·업데이트·제거하는 것을 기준으로 합니다.
 
@@ -30,8 +30,8 @@ Bundle Catalog gate 선설치 (Rule + 하위 Skill 3개)
 등록 상태와 원본 경로는 [`catalog.md`](catalog.md)가 SSOT입니다.
 
 - 공방 키트: Bundle Catalog, Agent Skill Workshop
-- 정식 번들: Agent Thinking Guidelines
-- 예시 번들: Session Market Briefing, Web Crawler Craft, Domain Data Analysis, MCP Server Craft, Blog Style Writing, Career Management
+- 정식 번들: Agent Thinking Guidelines, Core User Rule
+- 예시 번들: Session Market Briefing, Web Crawler Craft, Domain Data Analysis, Domain Storytelling Workshop, MCP Server Craft, Blog Style Writing, Career Management
 
 ## 사용 예시
 
