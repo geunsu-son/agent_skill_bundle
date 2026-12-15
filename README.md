@@ -1,202 +1,28 @@
 # Agent Skill Bundle
 
-Agent에게 일을 맡기는 **기본 규칙, 재사용 가능한 번들, 실험 중인 아이디어와 관리 도구**를 한 곳에서 관리하는 개인 Agent toolkit monorepo입니다.
-
-이 저장소의 목표는 Rule·Skill을 많이 만드는 것이 아니라, 실제 작업에서 반복해서 유용한 패턴을 **한 곳에서 개선하고 필요한 프로젝트에 선택적으로 적용**하는 것입니다.
+AI와 함께 개발하다가 불편했던 점과 반복해서 내린 지시를 기록하는 개인 아이디어 연구소입니다.
+기록한 아이디어를 에이전트 스킬과 플러그인으로 만들어 실제 작업에 써 봅니다.
+쓰기 쉽고 첫 사용부터 차이를 느낄 수 있는지 확인한 뒤, 효과가 검증되면 독립 저장소로 분리합니다.
 
 ## 자료 찾기
 
-| 위치 | 내용 |
-|---|---|
-| [skills](skills/) | 개별 스킬 원본과 Cursor 설치 경로 |
-| [research](research/) | 설계 기준, 비교 조사와 검증 기록 |
-| [ideas](ideas/) | 작업 정의, 가설과 다음 실험 |
-| [experiments](experiments/) | 실제 사용을 시험하는 번들과 예제 데이터 |
-| [plugins](plugins/) | 독립 배포 단위의 구성과 이력 분리 원칙 |
-
-`ideas/`에 문제와 성공 기준을 적고, `research/`에 조사 근거를 남깁니다.
-`experiments/`에서 실제 사례로 검증한 절차는 개별 스킬로 정리하거나 관련 규칙과 함께 번들로 관리합니다.
-설치·테스트·릴리스를 따로 관리할 필요가 생기면 `plugins/<name>/`에 모으고, 폴더만으로 검증한 뒤 해당 경로의 이력과 함께 독립 저장소로 분리할 수 있습니다.
-
-## 공식 지원 환경
-
-**현재 공식 target은 Cursor입니다.**
-
-- `core/`, `skills/`, `workshop-kit/`, `experiments/`, `bundles/`에서 관리하는 실행 artifact는 Cursor의 `.cursor/` 구조를 기준으로 합니다.
-- 각 bundle의 `docs/`는 가능한 한 플랫폼에 종속되지 않는 사고 원칙·설계 문서를 SSOT로 유지합니다.
-- 정식 번들의 Cursor 실행 파일은 `cursor/.cursor/`만 관리합니다.
-- Claude Code 등 다른 환경용 구현은 현재 유지하지 않습니다. 필요해지는 시점에 공통 `docs/`를 기준으로 별도 target을 다시 추가합니다.
-
-## Bundle overview
-
-GitHub 첫 화면에서도 현재 가지고 있는 bundle을 바로 확인할 수 있도록 상태별로 정리합니다. 상세 구성과 설치 metadata의 SSOT는 [`workshop-kit/catalog.md`](workshop-kit/catalog.md)입니다.
-
-### Stable
-
-| Bundle | 위치 | 용도 |
-|---|---|---|
-| [Agent Thinking Guidelines](bundles/agent-thinking-guidelines/README.md) | `bundles/agent-thinking-guidelines/` | 대규모·장기·다단계·고위험 작업의 사고·검증·review/orchestration |
-
-### Draft (정식 번들 초안)
-
-| Bundle | 위치 | 용도 |
-|---|---|---|
-| [Core User Rule](bundles/core-user-rule/README.md) | `bundles/core-user-rule/` | 일상 작업 기본 원칙 + PR 작성 (`user_rule` SSOT는 `core/`, Rule은 설치 시 생성) |
-
-### Testing
-
-| Bundle | 위치 | 용도 |
-|---|---|---|
-| [Session Market Briefing](experiments/session-market-briefing/) | `experiments/session-market-briefing/` | 세션 경제 브리핑 |
-| [Domain Data Analysis](experiments/domain-data-analysis/) | `experiments/domain-data-analysis/` | 도메인 기반 데이터 분석 설계·보고 |
-| [Domain Storytelling Workshop](experiments/domain-storytelling-workshop-ver0/) | `experiments/domain-storytelling-workshop-ver0/` | 워크숍 담당자의 업무 암묵지 질문·Markdown 저장·재개 |
-| [MCP Server Craft](experiments/mcp-server-craft-ver0/) | `experiments/mcp-server-craft-ver0/` | MCP 서버 설계·권한·구현·연결 |
-
-### Draft
-
-| Bundle | 위치 | 용도 |
-|---|---|---|
-| [Web Crawler Craft](experiments/web-crawler-ver0/) | `experiments/web-crawler-ver0/` | 웹 크롤러 제작 |
-| [Blog Style Writing](experiments/blog-style-writing-ver0/) | `experiments/blog-style-writing-ver0/` | 기존 블로그 문체 팩 구축·초고·첨삭 |
-| [Career Management](experiments/career-management-ver0/) | `experiments/career-management-ver0/` | 커리어 상담·이력 강점 발굴·포트폴리오 지원 |
-
-`Bundle Catalog`와 `Agent Skill Workshop`은 위 업무 번들을 만들고 설치·관리하기 위한 **공방 키트**이므로 별도 상태 목록으로 분리하지 않습니다.
-
-## Cursor 운영 경로
-
-[기본 규칙](core/user-rule/), [정식 번들](bundles/), [관리 규칙과 카탈로그](workshop-kit/), [이 저장소의 활성 설정](.cursor/)은 각각 기존 경로를 유지합니다.
-
-### `core/` — 항상 가까이 두는 기본 원칙
-
-[`core/user-rule/user_rule.md`](core/user-rule/user_rule.md)는 일상적인 Cursor/AI coding 작업에서 지킬 최소 원칙입니다.
-
-- 생각하고 코딩하기
-- 최소한의 변경
-- 검증 가능한 목표
-- notebook → verify → script 승격
-- 불필요한 heavy workflow 억제
-- PR 작성 시 diff 기반·일관된 형식 (`pull-request` skill)
-
-일반 작업용 최소 구현 기준은 [Ponytail](https://github.com/DietrichGebert/ponytail),
-실행 가능한 응답 형식은 [i-have-adhd](https://github.com/ayghri/i-have-adhd)에서
-영감을 받았습니다. 두 원칙은 기존 Core User Rule과 연결된 Skill로 흡수했습니다.
-
-자세한 배경과 변경 관리 방식은 [`core/user-rule/README.md`](core/user-rule/README.md)를 봅니다.
-
-### `bundles/` — 검증되어 승격된 재사용 번들
-
-반복해서 사용할 가치가 확인된 Rule·Skill·Agent 세트의 **SSOT**입니다.
-
-`bundles/` 아래 원본은 소비 프로젝트에 직접 실행되는 파일이 아닙니다. Bundle Catalog를 통해 필요한 Cursor artifact만 대상 프로젝트의 `.cursor/` 등에 설치합니다.
-
-### 사용자 핸드오프
-
-두 번들의 사용 경계와 실제 호출 예시는
-[`research/agent-guidelines-handoff.md`](research/agent-guidelines-handoff.md)에 정리했습니다.
-
-## Core rule과 heavy bundle의 관계
-
-일상 작업과 큰 작업을 같은 무게로 처리하지 않습니다.
-
-```text
-core/user-rule
-= 평소의 가벼운 기본 행동 규칙
-
-agent-thinking-guidelines bundle
-= 필요할 때만 가져와 사용하는 heavy protocol
-```
-
-`user_rule.md`는 routine edit에 무거운 multi-agent workflow를 자동 적용하지 않습니다. 대신 작업이 **크고, 오래 걸리고, 여러 단계이거나, 되돌리기 어렵고 검증 비용이 큰 경우** `agent-thinking-guidelines` 번들 사용을 제안합니다.
-
-번들이 현재 프로젝트에 없으면 자동으로 설치하지 않고, Bundle Catalog gate를 통해 가져올 것을 제안합니다.
+- [ideas](ideas/) · 불편했던 점과 해결 아이디어
+- [research](research/) · 사례 조사와 설계 근거
+- [experiments](experiments/) · 실험 중인 번들과 예제
+- [skills](skills/) · 개별 스킬 원본과 설치 경로
+- [plugins](plugins/) · 플러그인 구성과 독립 저장소 분리 기준
 
 ## Bundle Catalog로 Cursor 프로젝트에 연결
 
-작업 중인 다른 Cursor 저장소에서 이 toolkit의 번들을 사용할 때는 전체 repo를 소비 프로젝트 안에 복사하지 않습니다.
-
-먼저 Bundle Catalog gate를 설치·점검한 다음, 필요한 번들만 선택합니다.
+현재 공식 지원 환경은 Cursor입니다. [번들 목록](workshop-kit/catalog.md)을 보고 대상 프로젝트에서 에이전트에게 이렇게 요청하세요.
 
 ```text
-지금 작업 중인 이 저장소에 Agent Skill Bundle을 연결해줘.
+이 프로젝트에 Agent Skill Bundle을 연결해 줘.
 번들 소스: https://github.com/geunsu-son/agent_skill_bundle
-
-1. Bundle Catalog gate를 먼저 설치하거나 보완해
-2. audit-installed-bundles로 현재 .cursor/ 설치 상태를 조사해
-3. 이번 연결 turn 안에서만 추가 설치할 번들을 물어봐
-4. 내가 선택한 번들만 설치해
-5. 설치 후 catalog와 실제 파일 상태를 다시 확인해
+Bundle Catalog gate를 먼저 설치하거나 보완하고 audit-installed-bundles로 설치 상태를 확인해 줘.
+이번 연결 때만 추가할 번들을 물어보고, 내가 고른 번들만 설치한 뒤 설치 기록과 실제 파일을 대조해 줘.
 ```
 
-가져올 수 있는 목록과 상태는 [`workshop-kit/catalog.md`](workshop-kit/catalog.md)에서 관리합니다.
+[설치·업데이트 절차](skills/manage-agent-bundles/SKILL.md) · [번들 사용 예시](research/agent-guidelines-handoff.md) · [관리 도구](workshop-kit/)
 
-## Bundle Catalog gate
-
-Bundle Catalog는 별도 제품이 아니라 **Cursor 프로젝트에 bundle을 설치·업데이트·제거하기 위한 관리용 bundle**입니다.
-
-| 구성 | 역할 |
-|---|---|
-| `bundle-catalog.mdc` | 설치·업데이트·삭제 판단과 gate 원칙 |
-| `audit-installed-bundles` | 현재 `.cursor/` 설치 상태 조사 |
-| `manage-agent-bundles` | 선택한 bundle의 설치·업데이트·제거 |
-| `report-bundle-feedback` | 사용 중 발견한 개선점을 source repo로 되돌리는 선택적 피드백 절차 |
-
-관리 Rule과 Skill은 아래 경로에서 설치합니다. [원본 카탈로그](workshop-kit/catalog.md)와 [로컬 설치 기록](.cursor/agent-bundles/catalog.md)은 따로 관리합니다.
-
-```text
-workshop-kit/rules/<rule>.mdc → .cursor/rules/<rule>.mdc
-skills/<name>/SKILL.md        → .cursor/skills/<name>/SKILL.md
-
-bundles/.../cursor/.cursor/
-                   = 소비 Cursor 프로젝트에 배포할 bundle 원본
-```
-
-기존 소비 프로젝트에서는 새 원본 경로에서 관리 Rule과 Skill을 함께 갱신합니다. 로컬 수정은 먼저 비교하고 설치 기록과 피드백 설정을 보존합니다.
-
-## 기본 관점: Rule → Skill → Script
-
-- **Rule**: Agent가 지속적으로 지켜야 할 판단 기준, 역할, 제약
-- **Skill**: 특정 업무를 수행하는 절차, 도구, 템플릿, 완료 조건
-- **Script**: 반복 가능하고 결정론적인 실행 로직
-- **Automation**: Skill을 언제 또는 어떤 조건에서 실행할지 정의
-
-```text
-Rule → Skill → Script
-          ↑
-     Automation
-```
-
-Rule에는 공통 판단 원칙을, Skill에는 상세 절차를, Script에는 반복 실행 로직을 둡니다. 자세한 구분은 [`research/rule-vs-skill.md`](research/rule-vs-skill.md)를 봅니다.
-
-## Source of truth 원칙
-
-중복된 실행본을 양방향으로 수정하지 않습니다.
-
-- 개인 기본 rule: `core/user-rule/`
-- 정식 bundle: `bundles/<bundle-name>/`
-- 공방 관리 도구: `workshop-kit/rules/`, `skills/`
-- 루트 `.cursor/`: 관리 도구와 `pull-request`의 활성 복사본
-- 소비 프로젝트의 `.cursor/`: source에서 설치된 실행본
-
-개선은 항상 source에서 먼저 하고 필요한 실행 위치로 내려보냅니다.
-
-```text
-source 수정
-→ 검증
-→ 설치/동기화
-→ 소비 프로젝트에서 사용
-→ 필요하면 feedback
-→ source 개선
-```
-
-## 현재 상태
-
-이 저장소는 완성된 범용 framework보다 **개인적으로 실제 사용하면서 계속 다듬는 Cursor toolkit**에 가깝습니다.
-
-- `core/`와 `bundles/`는 반복 사용을 전제로 관리합니다.
-- `experiments/`와 `ideas/`은 언제든 이동·통합·폐기될 수 있습니다.
-- 복잡한 workflow는 필요한 상황에만 opt-in으로 사용합니다.
-- 다른 AI coding platform 지원은 실제 필요가 생겼을 때 추가합니다.
-
-핵심 원칙은 단순합니다.
-
-> **AI에게 구현은 적극적으로 맡기되, 중요한 판단과 검증은 사람이 놓치지 않는다.**
+수정은 [기본 규칙](core/user-rule/), [정식 번들](bundles/) 등 원본에 먼저 반영하고 검증한 뒤 [활성 설정](.cursor/)에 동기화합니다.
