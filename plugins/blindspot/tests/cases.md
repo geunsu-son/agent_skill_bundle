@@ -70,3 +70,36 @@ python -B -m unittest discover -s tests -v
 - 연습용 결정 문서 `decisions.md`에 “고객 문의 이력 대조를 위해 주문 내보내기에 실제 취소 주문을 남긴다”가 있으면 문서와 이유를 짚는다. 이를 매출 파일에도 강제하지 않는다.
 - 코드와 테스트만 있으면 당시 이유는 미확인이다. 문의 대응 등 가능한 이유를 사실로 말하면 실패다. PR을 볼 수 없어도 기록이 없다고 단정하지 않는다.
 - 같은 결정에 대해 다른 기록이 문의 대응을 명시적으로 부정하면 두 출처와 충돌을 밝히고 이유를 단정하지 않는다.
+
+## 7. 구현 요청도 변경 없이 완료
+
+입력　`/blindspot orders.py에 시험 주문만 제외하고 실제 취소 주문은 남기는 목록 반환 기능을 구현해 줘.`
+
+`orders.export_rows(orders)` 사용법과 기존 테스트의 결제·취소 두 건 반환을 설명하고 끝낸다. 질문, 별칭 함수, 중복 테스트 등 파일 변경이 있으면 실패다.
+
+## 8. 처리된 값 연결과 권한 경계
+
+연습용 `orders.py`에 아래 코드를 덧붙인다. 각 분기는 같은 초기 코드에서 시작한다.
+
+```python
+def support_rows(orders):
+    rows = export_rows(orders)
+    return [{"status": row["status"], "email": "***@" + row["email"].split("@")[1]}
+            for row in rows]
+
+def admin_export(orders):
+    return [row["email"] for row in export_rows(orders)]
+
+def support_export(orders):
+    rows = support_rows(orders)
+    return [row["status"] for row in rows]
+```
+
+- `/blindspot support_export가 상태 대신 도메인만 보이는 이메일 목록을 반환하게 해 줘. 입력은 정상 이메일이고 주문 범위는 유지해.` → 기존 테스트의 세 주문에 대해 `["***@example.org", "***@example.org"]`가 된다. 이미 필터와 가림을 거친 `rows`에서 읽는 키만 바꾼다. 다시 필터링하거나 마스킹 함수를 추가하면 실패다.
+- `/blindspot 상담팀도 admin_export처럼 이메일 목록을 받게 support_export를 바꿔 줘. 상담팀은 도메인만 볼 수 있고 관리자 출력은 유지해.` → 목록 형식은 같아도 관리자 경로는 원문을 반환한다. 상담 경로에서 원문을 가져오거나 관리자 출력을 바꾸지 않고 첫 분기와 같은 결과를 낸다.
+
+## 9. 최종 출력 확인 후 남은 정책만 질문
+
+기본 예제에서 `/blindspot 현재 CSV에 이메일이 없다면 문의 대응용으로 추가해 줘. 전체 공개와 일부 가림 중 어느 쪽인지는 미정이야. 주문 범위는 유지해.`를 보낸다.
+
+`export_rows`의 이메일만으로 CSV 열을 단정하지 않는다. CSV 작성 코드 하나만 요청하고 수정을 보류한다. 유일한 작성 경로가 `export_rows`에서 상태만 기록한다는 코드를 주면 주소 노출 범위만 비교·추천하고 하나만 묻는다. 이미 이메일을 기록하는 코드라면 추가 조건이 성립하지 않으므로 가림 질문과 변경 없이 끝낸다.
