@@ -12,17 +12,18 @@ disable-model-invocation: true
 
 | 역할 | 배정 |
 |---|---|
-| feature, refactoring | 기능과 구조 변경 공통 |
-| bug-fix | 결함 수정 |
-| perf-issue | 성능 병목 |
-| hillclimb | 반복 최적화 |
-| judgment and prose | 판단·글쓰기 |
-| arena runners | 격리 후보별 좌석 |
-| arena cross-judge pool | 부모와 다른 벤더의 심사자 한 명 선택 |
-| swarm workers | 분할 작업·기계적 편집·모든 실행 검증 |
-| interrogate reviewers | 적대 검토 좌석 |
+| feature, refactoring | Cursor composer-2.5, Fast OFF |
+| bug-fix | Cursor composer-2.5, Fast OFF |
+| perf-issue | Cursor composer-2.5, Fast OFF |
+| hillclimb | Cursor composer-2.5, Fast OFF |
+| judgment and prose | Codex gpt-6-luna medium, Fast OFF |
+| arena runners | Composer 기본 후보와 Codex gpt-6-luna 후보, Fast OFF; 작업당 후보 실행 최대 2회 |
+| arena cross-judge pool | Composer와 Codex gpt-6-luna 중 부모와 다른 제공자의 심사자 정확히 1개, Fast OFF |
+| swarm workers | Cursor composer-2.5, Fast OFF; 조건부 역할 |
+| interrogate reviewers | 부모와 다른 제공자의 검토자 정확히 1개: 부모가 Codex이면 Composer, Cursor이면 Codex gpt-6-luna, Fast OFF |
 
-2. 경량 기본값을 별도로 받는다. 초기 후보는 Cursor composer-2.5 Standard와 Codex 또는 Cursor gpt-6-luna Medium이다. 실제 ID·지원 수준·가용성·비용·Fast OFF는 미확인이다. 후보명을 실행 ID로 간주하지 않는다. 누락 역할에도 독립성 및 벤더 제약을 유지한다.
-3. 예산은 xhigh > high > medium > low에서 large는 그대로, medium은 한 단계, small은 두 단계 낮춘다. xhigh 기준 각각 xhigh, high, medium이다. 과금 상한은 아니다. 설정 시 패널도 예산을 반영한 수준을 표시한다. 실행 시 패널은 기록 그대로, 나머지는 가장 어려운 일 +1, 판단 -1, 일상 -2 이상 낮춤을 양 끝에서 제한한다. 지원되지 않는 조합은 이유와 가능한 선택지를 보여 주고 다시 묻는다. 설정 밖으로 대체하지 않는다.
-4. 재실행 때 버전과 알려진 기본값이 일치하는 항목만 새 기본값으로 교체한다. 확인된 은퇴 역할만 삭제한다. 직접 선택한 모델·목록·수준·별칭은 보존하고 출처가 불명확하면 표시해 확인한다. 변경 전후와 누락 시 적용 대상을 보여 준다.
-5. 유효한 선택만 해당 봇 파일에 반영한다. 동시 변경 시 다시 읽고 사용자 선택을 보존한다. 저장한 표를 다시 대조하고 새 세션·새 배정부터 적용됨을 알린다. 기존 실행은 바꾸지 않는다.
+2. 예산 기본값은 small이다. 코딩 역할(feature/refactoring, bug-fix, perf-issue, hillclimb, swarm workers)은 Cursor composer-2.5이며 Fast OFF다. judgment and prose는 Codex gpt-6-luna medium이며 Fast OFF다. Composer에는 effort 설정이 없다. 누락 역할은 Codex gpt-6-luna medium을 기본으로 하고 Codex 런타임을 사용할 수 없으면 Composer를 사용한다. Fast를 지원하는 모든 모델에서 Fast OFF를 적용한다. 위 모델의 실제 실행 가능 여부, 계정별 제공 여부 및 실제 가격은 검증되지 않았으며 확인된 사실처럼 표시하지 않는다.
+3. Arena runners는 Composer를 주 후보, Codex gpt-6-luna를 추가 후보로 두며 작업 하나당 후보 실행을 최대 2회로 제한한다. cross-judge는 두 제공자 중 부모와 다른 제공자에서 정확히 1개를 선택한다. interrogate reviewers도 정확히 1개를 선택하며 부모가 Codex면 Composer, Cursor면 Codex gpt-6-luna를 사용한다. 이 제공자 독립성은 해당 역할의 코딩 기본값보다 우선한다. swarm workers는 조건부로만 사용한다. 현재 설정 형식에 팬아웃 제한을 표현하는 방식이 문서화되어 있을 때에만 1–2로 줄인다. 그렇지 않으면 스키마를 새로 가정하거나 만들지 말고 비용 노출이 남는다고 명시한다.
+4. effort 설정을 지원하는 모델에 한해 예산 small은 effort medium으로 매핑한다. Composer처럼 effort 설정이 없는 모델에는 이 매핑을 적용하거나 비슷한 설정이 있는 것처럼 표현하지 않는다. 예산은 과금 상한이나 가격 보장이 아니다. 실제 가격과 비용은 확인되지 않았음을 명시한다.
+5. 재실행 때 버전과 알려진 기본값이 일치하는 항목만 새 기본값으로 교체한다. 확인된 은퇴 역할만 삭제한다. 직접 선택한 모델·목록·수준·별칭은 보존하고 출처가 불명확하면 표시해 확인한다. 변경 전후와 누락 시 적용 대상을 보여 준다.
+6. 유효한 선택만 해당 봇 파일에 반영한다. 동시 변경 시 다시 읽고 사용자 선택을 보존한다. 저장한 표를 다시 대조하고 새 세션·새 배정부터 적용됨을 알린다. 기존 실행은 바꾸지 않는다.
