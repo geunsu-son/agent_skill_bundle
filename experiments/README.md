@@ -7,5 +7,6 @@
 - [domain-data-analysis](domain-data-analysis/README.md)
 - [domain-storytelling-workshop-ver0](domain-storytelling-workshop-ver0/README.md)
 - [mcp-server-craft-ver0](mcp-server-craft-ver0/README.md)
+- [pm-workflow-ver0](pm-workflow-ver0/README.md) · PM 공용 스킬 초안
 - [session-market-briefing](session-market-briefing/README.md)
 - [web-crawler-ver0](web-crawler-ver0/README.md)
