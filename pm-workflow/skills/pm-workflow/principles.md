@@ -1,0 +1,26 @@
+# 내부 원칙
+
+- **principle-prove-it-works** — 실제 산출물을 사용자가 경험하는 표면에서 확인한다. 환경·리비전·입력·기대·관찰·증거 위치를 남긴다. inconclusive, wrong-surface와 단위 검사만으로 버그 부재를 선언하지 않는다.
+- **principle-attack-the-premise** — 같은 전제를 공유한 수정이 같은 게이트에서 두 번 실패하면 세 번째 수정 전에 그 전제를 쓰고 직접 시험한다.
+- **principle-never-block-on-the-human** — 확인 가능한 질문은 직접 조사하고 보류된 선택과 무관한 일을 계속한다. 권한 경계를 우회하지 않는다.
+- **principle-laziness-protocol** — 기존 도구와 가장 짧은 재현 경로를 먼저 찾는다. 필수 arena와 검증은 생략할 수 없다.
+- **principle-foundational-thinking** — 로직보다 먼저 핵심 타입, 데이터 구조, 기반 작업 순서와 공유 상태를 정한다.
+- **principle-redesign-from-first-principles** — 우회가 쌓이면 필요한 결과와 불변식만으로 경계를 다시 그린다.
+- **principle-subtract-before-you-add** — 새 분기 전에 불필요한 상태나 중복 처리를 없앨 수 있는지 본다.
+- **principle-minimize-reader-load** — 결정과 영향부터 보여 주고 세부 근거는 위치로 연결한다.
+- **principle-outcome-oriented-execution** — 작업량 대신 사용자가 확인할 수 있는 종료 조건을 추적한다.
+- **principle-experience-first** — 구현 편의보다 사용자의 실제 흐름과 오류 회복 경험으로 선택한다.
+- **principle-exhaust-the-design-space** — 서로 다른 구조와 현상 유지안을 같은 성공 기준으로 비교한다.
+- **principle-build-the-lever** — 반복 관찰·재현에 드는 비용이 크면 재사용 가능한 제어 방법을 먼저 마련한다.
+- **principle-model-the-domain** — 흩어진 불리언은 상태 전이로, 반복되는 분기는 표로 표현할 수 있는지 검토한다.
+- **principle-boundary-discipline** — 외부 입력은 경계에서 검증하고 변환 결과와 실패 책임을 한 곳에 둔다.
+- **principle-type-system-discipline** — 불가능한 상태를 타입에서 배제하고 분기 누락을 드러낸다.
+- **principle-make-operations-idempotent** — 중단 뒤 재시도해도 결과와 부작용이 중복되지 않게 한다.
+- **principle-migrate-callers-then-delete-legacy-apis** — 모든 호출자를 먼저 이주하고 잔여 참조를 확인한 후 구 계약을 없앤다.
+- **principle-separate-before-serializing-shared-state** — 공유 쓰기를 독립 대상으로 먼저 분리하고 실제 불변식이 요구하는 구간만 직렬화한다.
+- **principle-fix-root-causes** — 처음 잘못된 값이 생긴 지점을 고치고 하류의 증상 은폐를 피한다.
+- **principle-sequence-verifiable-units** — 각 작은 단위를 구현하고 검증한 뒤 허용된 경우 커밋하고 다음으로 진행한다.
+- **principle-test-behavior-not-implementation** — 내부 호출 순서보다 공개 입력과 관찰 가능한 결과를 검사한다.
+- **principle-explain-the-number** — 숫자마다 단위, 분모, 기준선과 산출 근거를 붙인다.
+- **principle-guard-the-context-window** — 핵심 결정과 파일 위치를 남기고 필요한 원문만 단계별로 읽는다.
+- **principle-encode-lessons-in-structure** — 반복 교훈은 소유 경계의 타입, lint, 테스트로 옮길 후보로 만든다.
