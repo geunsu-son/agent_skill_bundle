@@ -1,28 +1,15 @@
-# Agent Skill Bundle
+# Orca Skills
 
-AI와 함께 개발하다가 불편했던 점과 반복해서 내린 지시를 기록하는 개인 아이디어 연구소입니다.
-기록한 아이디어를 에이전트 스킬과 플러그인으로 만들어 실제 작업에 써 봅니다.
-쓰기 쉽고 첫 사용부터 차이를 느낄 수 있는지 확인한 뒤, 효과가 검증되면 독립 저장소로 분리합니다.
+Orca에서 실제 업무를 맡길 때 사용할 Agent Skill 단위를 만들고 검증하는 저장소입니다. 각 단위는 독립적으로 살펴보고 필요한 스킬만 선택해 연결할 수 있도록 정리합니다. 현재 내용은 검증 중인 초안이며, 완성된 공통 프레임워크나 배포 패키지를 뜻하지 않습니다.
 
-## 자료 찾기
+## 스킬 단위
 
-- [ideas](ideas/) · 불편했던 점과 해결 아이디어
-- [research](research/) · 사례 조사와 설계 근거
-- [experiments](experiments/) · 실험 중인 번들과 예제
-- [skills](skills/) · 개별 스킬 원본과 설치 경로
-- [plugins](plugins/) · 플러그인 구성과 독립 저장소 분리 기준
+- [Blindspot](blindspot/README.md) · 빠진 결정과 기존 동작을 근거로 확인하고 한 번에 하나씩 논의
+- [Setup](setup/README.md) · Orca Bot Home 및 상시 Chat 설정 지원
+- [PM Workflow](pm-workflow/README.md) · 작업 계획, 실행, 검증 흐름을 선택하는 공용 스킬 초안
 
-## Bundle Catalog로 Cursor 프로젝트에 연결
+## 작성 기준
 
-현재 공식 지원 환경은 Cursor입니다. [번들 목록](workshop-kit/catalog.md)을 보고 대상 프로젝트에서 에이전트에게 이렇게 요청하세요.
-
-```text
-이 프로젝트에 Agent Skill Bundle을 연결해 줘.
-번들 소스: https://github.com/geunsu-son/agent_skill_bundle
-Bundle Catalog gate를 먼저 설치하거나 보완하고 audit-installed-bundles로 설치 상태를 확인해 줘.
-이번 연결 때만 추가할 번들을 물어보고, 내가 고른 번들만 설치한 뒤 설치 기록과 실제 파일을 대조해 줘.
-```
-
-[설치·업데이트 절차](skills/manage-agent-bundles/SKILL.md) · [번들 사용 예시](research/agent-guidelines-handoff.md) · [관리 도구](workshop-kit/)
-
-수정은 [기본 규칙](core/user-rule/), [정식 번들](bundles/) 등 원본에 먼저 반영하고 검증한 뒤 [활성 설정](.cursor/)에 동기화합니다.
+- [스킬 단위 템플릿](docs/skill-template.md)에서 기본 구조와 junction 사용 시 파일 배치 원칙을 확인합니다.
+- 각 단위의 `README.md`에서 목적, 상태, 설계 결정을 확인하고, 실행에 필요한 파일은 해당 스킬 디렉터리 안에 둡니다.
+- 실제 사용에서 확인한 문제와 검증 결과를 반영하며, 검증되지 않은 예시는 완성된 동작으로 표현하지 않습니다.
